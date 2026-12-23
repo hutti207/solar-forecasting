@@ -25,7 +25,7 @@ Wir haben unsere Geburtstage genommen: 14.08.2022, 22.01.2022 und 29.12.2022.
 - Alle Kurven haben die Form einer Glocke: nachts 0, mittags das Maximum (um ca. 11 Uhr).
 - Im Sommer wird von etwa 5 bis 19 Uhr Strom erzeugt, das Maximum liegt bei rund 1 400 MWh.
 - Im Winter nur von etwa 8 bis 16 Uhr, mit Maxima von 820 MWh (22.01.) und 560 MWh (29.12.).
-- Die zwei Wintertage sind fast gleich lang, unterscheiden sich aber deutlich, also gibt es neben der Jahreszeit noch andere Faktoren
+- Die zwei Wintertage sind fast gleich lang, unterscheiden sich aber deutlich, also gibt es neben der Jahreszeit noch andere Faktoren.
 
 ## 1.3 Gesamtverlauf
 
@@ -92,8 +92,9 @@ Wir teilen zeitlich: 2020 bis 2022 zum Trainieren, 2023 zum Testen. Bei einer zu
 # Aufgabe 4: Neue Features
 
 Alle neuen Features werden durch  die Funktion `neue_features()` erzeugt, die für Training und Testsets gleich angewendet wird. Danach hat das Modell 37 Features.
+
 1. **ICON und GFS getrennt:** Das Modell bekommt beide Vorhersagen statt nur den Mittelwert und kann selbst lernen, welchem Wettermodell es mehr vertraut.
 2. **Tages- und Jahreszeit mit Sinus und Cosinus** (`stunde_sin`, `stunde_cos`, `tag_im_jahr_sin`, `tag_im_jahr_cos`): So liegen 23 Uhr und 0 Uhr bzw. 31.12. und 01.01. nebeneinander.
-3. **`einstrahlung_mal_kapazitaet`:** Einstrahlung mal installierte maximale Kapazitaet. Bei gleicher Sonne erzeugen größere Anlagen mehr Strom.
+3. **`einstrahlung_mal_kapazitaet`:** Einstrahlung mal installierte maximale Kapazität. Bei gleicher Sonne erzeugen größere Anlagen mehr Strom.
 4. **Einstrahlung kombiniert mit anderen Attributen** (`rad_x_temp`, `rad_x_cloud`, `rad_x_stunde_sin`, `rad_x_stunde_cos`, `rad_x_tag_cos`): Die gleiche Einstrahlung bedeutet je nach Tageszeit, Jahreszeit und Wetter etwas anderes.
 5. **Nachbarstunden:** Einstrahlung und Bewölkung beider Wettermodelle 1 und 2 Stunden davor und danach (`_davor`, `_danach`, `_davor2`, `_danach2`). Sie kommen aus derselben Vorhersage (gleiches `ref_datetime`) und sind also auch 24 Stunden vorher bekannt. Daran sieht das Modell, ob es aufklart oder zuzieht.
